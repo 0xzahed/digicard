@@ -1,30 +1,58 @@
-# DigiCard — digital visiting cards
+# DigiCard
 
-One link + QR per customer. Each card gets a public page (`/c/username`),
-vCard download, WhatsApp/call buttons and a view counter. Sell at ৳500/year.
+Digital visiting cards. Each card has its own public page and QR code, so a customer can save the contact or start a call in one tap.
 
-## Run it
+## Features
+
+- Public page for each card at `/c/username`
+- Five color themes and up to 12 links per card
+- vCard download, WhatsApp and call buttons
+- QR code and a view counter
+- Dashboard to create and edit cards
+
+## Getting started
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/0xzahed/digicard.git
+cd digicard
 npm install
-cp .env.example .env   # optional — MongoDB persistence
-npm run dev            # http://localhost:3000
+npm run dev
 ```
 
-Without `MONGODB_URI` cards are stored in `.data/` (gitignored file store).
+Open http://localhost:3000 and use the demo data button to fill the dashboard.
 
-## Features (built feature-by-feature)
+## Configuration
 
-- **F1** — card model, store, CRUD API (username validation, 12-link cap)
-- **F2** — public card page with 5 themes + RFC 6350 vCard download + views
-- **F3** — dashboard editor + QR codes + demo seed
-- **F4** — verified live flows + shared file store (pages and API routes may
-  run in isolated module graphs, so a module-level Map is NOT shared)
+Everything is optional. To change a setting, create a `.env.local` file in the project root:
 
-## Notes
+```bash
+MONGODB_URI=mongodb://localhost:27017/digicard
+```
 
-- `cacheComponents: false` + `dynamic = "force-dynamic"` so every number is live.
+Without `MONGODB_URI` the app saves to a local file in `.data/`, which is git-ignored.
 
-## Stack
+## API
 
-Next.js 16 · React 19 · TypeScript · Tailwind v4 · react-qr-code · Mongoose (optional)
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/cards` | GET, POST, PATCH, DELETE | Manage cards |
+| `/api/cards/[username]/vcard` | GET | Download the contact as a vCard |
+| `/api/seed` | POST | Add demo data |
+
+## Project structure
+
+```text
+app/       dashboard, public card page and API routes
+lib/       business rules, storage and database connection
+models/    Mongoose schemas
+```
+
+## Good to know
+
+- There is no login yet. Add authentication before putting real customer data in it or hosting it publicly.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, react-qr-code and Mongoose.
